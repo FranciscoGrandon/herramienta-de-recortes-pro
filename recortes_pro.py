@@ -31,6 +31,12 @@ logging.basicConfig(
 )
 logger = logging.getLogger("HerramientaRecortes")
 
+# Asignar AppUserModelID para icono nativo en la barra de tareas de Windows
+try:
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("HerramientaRecortesPro.1.0")
+except Exception:
+    pass
+
 # Habilitar DPI Awareness en Windows para evitar desalineaciones por escalado de pantalla
 try:
     ctypes.windll.shcore.SetProcessDpiAwareness(2)
@@ -55,6 +61,14 @@ class HerramientaRecortes:
         self.root.configure(bg='#f3f4f6')
         self.root.resizable(True, True)
         
+        # Cargar icono de la aplicación
+        ico_path = Path(__file__).parent / "app_icon.ico"
+        if ico_path.exists():
+            try:
+                self.root.iconbitmap(str(ico_path))
+            except Exception:
+                pass
+                
         # Aplicar el tema moderno mediante tema_estilo.py
         self.style = aplicar_tema_moderno(self.root)
         
